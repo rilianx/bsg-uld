@@ -241,6 +241,8 @@ static long n_full=0, n_blocks=0;
 static bool random_loader=false;
 //la lista restringida de cada construccion usa una proporcion al azar en [0, grasp_d]
 static double grasp_d=0.3;
+//--grasp_fixed: todas las construcciones (salvo la primera, greedy) usan grasp_d
+static bool grasp_fixed=false;
 static mt19937 rng(1);
 
 /** construcciones aleatorizadas desde s0 hasta el tiempo limite o el valor target; retorna la mejor */
@@ -250,7 +252,7 @@ static clpState* load_random(const clpState& s0, VCS_Function& vcs, double time,
 	do{
 		clpState* s = static_cast<clpState*>(s0.clone());
 		//la primera construccion es la greedy
-		double d = best? unif(rng) : 0.0;
+		double d = !best? 0.0 : grasp_fixed? grasp_d : unif(rng);
 		while(Action* a = s->random_action(vcs, d, rng)){ s->transition(*a); delete a; }
 		n_constr++;
 		if(!best || s->get_value() > best->get_value()){ delete best; best=s; }
@@ -691,6 +693,7 @@ int main(int argc, char** argv){
 	args::ValueFlag<string> _loader(parser, "string", "Loader of each ULD: bsg, grasp (randomized construction with single boxes evaluated by volume) or rvcs (randomized construction with blocks evaluated with VCS). Default: bsg", {"loader"});
 	args::ValueFlag<double> _grasp_d(parser, "double", "Loaders grasp and rvcs: maximum relative loss of the evaluation of the candidates. Default: 0.3", {"grasp_d"});
 	args::Flag _no_face_anchor(parser, "no_face_anchor", "Ablation: do not try the blocks without support at the corner of the space at the corner of the supporting faces", {"no_face_anchor"});
+	args::Flag _grasp_fixed(parser, "grasp_fixed", "Loaders grasp and rvcs: use grasp_d in all the constructions instead of a random value in [0, grasp_d]", {"grasp_fixed"});
 	args::ValueFlag<int> _seed(parser, "int", "Seed of the loaders grasp and rvcs. Default: 1", {"seed"});
 	args::ValueFlag<int> _restarts(parser, "int", "Limited ULDs: maximum number of restarts of the construction prioritizing the boxes left unloaded. Default: 3", {"restarts"});
 	args::ValueFlag<int> _reduce_new(parser, "int", "Reduction of the volume: maximum number of new ULDs for the boxes that are not inserted into the other ULDs (1 or 2). Default: 2", {"reduce_new"});
@@ -771,6 +774,7 @@ int main(int argc, char** argv){
 	clpState::volume_eval=(loader=="grasp");
 	if(loader=="grasp") P.max_bl=1;
 	if(_grasp_d) grasp_d=_grasp_d.Get();
+	grasp_fixed=_grasp_fixed;
 	if(_seed) rng.seed(_seed.Get());
 	if(_must_w) must_w=_must_w.Get();
 	origin_only = !_corner_anchor;
