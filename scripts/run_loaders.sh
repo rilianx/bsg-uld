@@ -31,5 +31,5 @@ for t in $TIMES; do for r in $REPS; do for v in $SETTINGS; do for red in red nor
 	x=""; [ $red = nored ] && x="--no_eliminate"
 	run $v.bsg.$red.t$t.r$r $v -t $t $x
 	run $v.grasp.$red.t$t.r$r $v -t $t $x --loader grasp --grasp_d 0.8 --seed $r
-	run $v.rvcs.$red.t$t.r$r $v -t $t $x --loader rvcs --grasp_d 0.5 --seed $r
+	run $v.rvcs.$red.t$t.r$r $v -t $t $x --loader rvcs --grasp_d 1 --seed $r
 done; done; done; done
