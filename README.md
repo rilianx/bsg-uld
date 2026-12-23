@@ -115,7 +115,7 @@ seed. The parameters were tuned with irace on the 150 training instances (`tunin
 ## Results of the paper
 
 The complete results (solver output, solution and validation of every run) are archived in Zenodo together with
-this code: DOI_ZENODO. After extracting the files of `results/`,
+this code (the DOI will be added here when the deposit is published). In that archive, after extracting the files of `results/`,
 
     for f in results/*.tar.xz; do tar xf $f -C results; done
     python3 scripts/tables.py
@@ -141,7 +141,8 @@ The version of the original submission is tagged `cor-submission`.
   online appendix).
 * `scripts/`: validator, experiment and analysis scripts.
 * `tuning/`: irace scenario.
-* `results/`: runs, summaries and machine of the experiments of the paper.
+* `results/`: tables of the paper (`tables.txt`) and machine of the experiments (`environment.txt`). The complete
+  runs are in the Zenodo archive.
 
 ## References
 
