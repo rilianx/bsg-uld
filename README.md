@@ -136,10 +136,16 @@ The version of the original submission is tagged `cor-submission`.
   `main_uld.cpp`.
 * `instances/`: the instances of Paquay et al. (2018): 300 final instances
   (`Final_instances`), 150 preliminary instances used for tuning (`training`) and the six ULD
-  types of a Boeing 777 (`uld.csv`).
+  types of a Boeing 777 (`uld.csv`); and 150 synthetic instances with 5 to 100 box types (`synthetic`).
 * `hessler/`: results of Heßler et al. (2025) per instance and per ULD (Tables 8–13 of their
   online appendix).
-* `scripts/`: validator, experiment and analysis scripts.
+* `scripts/`:
+  * experiments: `run_all.sh` and `run_extra.sh` (see above), based on `run_uld.sh` (one configuration) and
+    `run_loaders.sh`; `optimal_uld.py` (optima and lower bounds with CP-SAT); `make_synthetic.py`;
+  * validation: `validate_uld.py`;
+  * analysis: `tables.py`, `paper_stats.py`, `summarize.py`, `summarize_loaders.py`, `compare_hessler.py` and `collect.py`;
+  * others: `parse_hessler_ulds.py` (extracts the tables of Heßler et al.) and `lower_bound_uld.py` (a simple bound
+    on the number of ULDs, not used in the paper).
 * `tuning/`: irace scenario.
 * `results/`: tables of the paper (`tables.txt`) and machine of the experiments (`environment.txt`). The complete
   runs are in the Zenodo archive.
