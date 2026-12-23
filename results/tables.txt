@@ -1,0 +1,168 @@
+
+######## main
+
+== paquay: RGS 18647 m3
+BSG 0.1 s: 17477 +- 24 (-6.3%), ULDs 755.8, unloaded 0.0, CoG xy 7.0, z 4.0, time 0.57 | p 9.6e-11, r 0.48, median -7.7%
+BSG   1 s: 16622 +- 15 (-10.9%), ULDs 737.0, unloaded 0.0, CoG xy 1.6, z 2.0, time 3.73 | p 9.8e-24, r 0.74, median -12.1%
+   |I| =  10: RGS 502.4, 0.1 s -10.4%, 1 s -12.9%, diff -2.8%
+   |I| =  20: RGS 880.7, 0.1 s +0.4%, 1 s -9.3%, diff -9.7%
+   |I| =  30: RGS 1128.5, 0.1 s -7.3%, 1 s -14.2%, diff -7.5%
+   |I| =  40: RGS 1485.5, 0.1 s +0.9%, 1 s -6.3%, diff -7.2%
+   |I| =  50: RGS 1735.4, 0.1 s -5.2%, 1 s -8.5%, diff -3.4%
+   |I| =  60: RGS 2073.7, 0.1 s -6.7%, 1 s -11.4%, diff -5.1%
+   |I| =  70: RGS 2278.5, 0.1 s -1.4%, 1 s -7.8%, diff -6.5%
+   |I| =  80: RGS 2552.1, 0.1 s -7.1%, 1 s -11.4%, diff -4.6%
+   |I| =  90: RGS 2805.4, 0.1 s -8.3%, 1 s -14.0%, diff -6.3%
+   |I| = 100: RGS 3205.2, 0.1 s -11.8%, 1 s -11.8%, diff -0.0%
+
+== adapted: RGS 16843 m3
+BSG 0.1 s: 15800 +- 12 (-6.2%), ULDs 690.4, unloaded 0.0, CoG xy 4.0, z 4.0, time 0.73 | p 7.9e-14, r 0.58, median -6.1%
+BSG   1 s: 15295 +- 2 (-9.2%), ULDs 664.8, unloaded 0.0, CoG xy 0.0, z 1.0, time 4.97 | p 3.1e-22, r 0.74, median -8.1%
+   |I| =  10: RGS 497.3, 0.1 s -13.4%, 1 s -13.1%, diff +0.4%
+   |I| =  20: RGS 786.6, 0.1 s +0.6%, 1 s +0.5%, diff -0.1%
+   |I| =  30: RGS 1034.3, 0.1 s -11.4%, 1 s -14.6%, diff -3.5%
+   |I| =  40: RGS 1341.3, 0.1 s -0.2%, 1 s -9.4%, diff -9.3%
+   |I| =  50: RGS 1557.0, 0.1 s -2.1%, 1 s -7.6%, diff -5.6%
+   |I| =  60: RGS 1868.1, 0.1 s -6.3%, 1 s -7.8%, diff -1.6%
+   |I| =  70: RGS 2107.7, 0.1 s -7.9%, 1 s -13.0%, diff -5.5%
+   |I| =  80: RGS 2350.8, 0.1 s -7.3%, 1 s -11.4%, diff -4.5%
+   |I| =  90: RGS 2533.6, 0.1 s -5.8%, 1 s -8.4%, diff -2.7%
+   |I| = 100: RGS 2766.1, 0.1 s -8.1%, 1 s -6.8%, diff +1.4%
+
+== one: RGS 16166 m3
+BSG 0.1 s: 15395 +- 7 (-4.8%), ULDs 747.8, unloaded 19.4, CoG xy 6.2, z 10.4, time 0.99 | p 3.2e-14, r 0.63, median -3.0%
+BSG   1 s: 14847 +- 0 (-8.2%), ULDs 708.0, unloaded 15.9, CoG xy 4.0, z 10.0, time 6.38 | p 5.3e-22, r 0.78, median -6.6%
+   |I| =  10: RGS 497.3, 0.1 s -11.1%, 1 s -11.1%, diff +0.0%
+   |I| =  20: RGS 786.6, 0.1 s -1.7%, 1 s -2.1%, diff -0.3%
+   |I| =  30: RGS 1034.3, 0.1 s -11.3%, 1 s -16.7%, diff -6.1%
+   |I| =  40: RGS 1341.3, 0.1 s -8.1%, 1 s -14.3%, diff -6.8%
+   |I| =  50: RGS 1538.2, 0.1 s -5.5%, 1 s -8.5%, diff -3.2%
+   |I| =  60: RGS 1825.7, 0.1 s -2.2%, 1 s -8.3%, diff -6.2%
+   |I| =  70: RGS 1996.6, 0.1 s -4.5%, 1 s -7.4%, diff -3.0%
+   |I| =  80: RGS 2192.9, 0.1 s -3.9%, 1 s -6.8%, diff -3.0%
+   |I| =  90: RGS 2358.6, 0.1 s -2.7%, 1 s -6.4%, diff -3.8%
+   |I| = 100: RGS 2594.2, 0.1 s -4.3%, 1 s -5.8%, diff -1.6%
+
+######## loaders
+
+== paquay, with reduction, t = 0.1 s
+bsg       17466, unloaded 0.0, time 0.57
+rvcs      17589, unloaded 0.0, time 0.70 | BSG -0.7%, p 1.0e-01, r 0.12
+grasp     17138, unloaded 0.0, time 0.66 | BSG +1.9%, p 8.2e-02, r -0.12
+
+== paquay, with reduction, t = 1 s
+bsg       16617, unloaded 0.0, time 3.74
+rvcs      16899, unloaded 0.0, time 5.16 | BSG -1.7%, p 2.2e-02, r 0.17
+grasp     16717, unloaded 0.0, time 5.32 | BSG -0.6%, p 5.8e-02, r 0.14
+
+== paquay, without reduction, t = 0.1 s
+bsg       18366, unloaded 0.0, time 0.18
+rvcs      18949, unloaded 0.0, time 0.18 | BSG -3.1%, p 5.3e-06, r 0.36
+grasp     18437, unloaded 0.0, time 0.18 | BSG -0.4%, p 5.5e-01, r 0.05
+
+== paquay, without reduction, t = 1 s
+bsg       17551, unloaded 0.0, time 1.39
+rvcs      18080, unloaded 0.0, time 1.51 | BSG -2.9%, p 1.3e-05, r 0.39
+grasp     17928, unloaded 0.0, time 1.53 | BSG -2.1%, p 3.3e-03, r 0.25
+
+== adapted, with reduction, t = 0.1 s
+bsg       15807, unloaded 0.0, time 0.73
+rvcs      16144, unloaded 0.0, time 0.88 | BSG -2.1%, p 2.0e-04, r 0.28
+grasp     16006, unloaded 0.0, time 0.83 | BSG -1.2%, p 1.2e-02, r 0.19
+
+== adapted, with reduction, t = 1 s
+bsg       15297, unloaded 0.0, time 4.96
+rvcs      15591, unloaded 0.0, time 6.62 | BSG -1.9%, p 3.6e-04, r 0.28
+grasp     15639, unloaded 0.0, time 6.96 | BSG -2.2%, p 1.9e-04, r 0.29
+
+== adapted, without reduction, t = 0.1 s
+bsg       16547, unloaded 0.0, time 0.32
+rvcs      17247, unloaded 0.0, time 0.33 | BSG -4.1%, p 6.1e-09, r 0.49
+grasp     17060, unloaded 0.0, time 0.31 | BSG -3.0%, p 8.1e-05, r 0.33
+
+== adapted, without reduction, t = 1 s
+bsg       16154, unloaded 0.0, time 2.48
+rvcs      16547, unloaded 0.0, time 2.66 | BSG -2.4%, p 3.7e-03, r 0.27
+grasp     16728, unloaded 0.0, time 2.74 | BSG -3.4%, p 7.7e-05, r 0.37
+
+== one, with reduction, t = 0.1 s
+bsg       15392, unloaded 19.3, time 0.99
+rvcs      15628, unloaded 18.6, time 1.16 | BSG -1.5%, p 3.7e-05, r 0.32
+grasp     15525, unloaded 17.8, time 1.09 | BSG -0.9%, p 1.8e-03, r 0.26
+
+== one, with reduction, t = 1 s
+bsg       14847, unloaded 15.9, time 6.38
+rvcs      15146, unloaded 9.6, time 9.17 | BSG -2.0%, p 9.7e-08, r 0.44
+grasp     15171, unloaded 11.2, time 9.02 | BSG -2.1%, p 6.6e-07, r 0.41
+
+== one, without reduction, t = 0.1 s
+bsg       15618, unloaded 19.4, time 0.72
+rvcs      15870, unloaded 16.3, time 0.83 | BSG -1.6%, p 2.7e-05, r 0.33
+grasp     15794, unloaded 16.4, time 0.78 | BSG -1.1%, p 9.6e-04, r 0.27
+
+== one, without reduction, t = 1 s
+bsg       15036, unloaded 15.9, time 4.86
+rvcs      15394, unloaded 10.6, time 6.62 | BSG -2.3%, p 7.2e-08, r 0.46
+grasp     15415, unloaded 10.9, time 6.60 | BSG -2.5%, p 1.9e-07, r 0.45
+
+######## heterogeneity
+
+== paquay, t = 0.1 s (difference with respect to b500)
+   5 types: 2564, ULDs 128, time 1.0, full 25%, generation 7% | b1 +6.7% (p 0.001) | b2000 +0.4% (p 0.773) | grasp +5.4% (p 0.001)
+  10 types: 2659, ULDs 110, time 0.9, full 18%, generation 8% | b1 +3.5% (p 0.013) | b2000 +0.6% (p 0.745) | grasp +3.3% (p 0.005)
+  20 types: 2616, ULDs 114, time 1.0, full 9%, generation 8% | b1 +2.9% (p 0.055) | b2000 -2.4% (p 0.231) | grasp +2.1% (p 0.012)
+  50 types: 2661, ULDs 114, time 1.2, full 3%, generation 13% | b1 +4.7% (p 0.007) | b2000 +0.6% (p 0.802) | grasp +3.0% (p 0.049)
+ 100 types: 3183, ULDs 124, time 1.5, full 2%, generation 24% | b1 -1.4% (p 0.513) | b2000 +0.8% (p 0.707) | grasp -1.9% (p 0.352)
+ all types: 13683, ULDs 591, time 1.1, full 11%, generation 13% | b1 +3.1% (p 0.000) | b2000 +0.0% (p 0.904) | grasp +2.2% (p 0.000)
+
+== paquay, t = 1 s (difference with respect to b500)
+   5 types: 2532, ULDs 127, time 7.1, full 22%, generation 1% | b1 +5.5% (p 0.001) | b2000 +1.3% (p 0.192) | grasp +6.1% (p 0.000)
+  10 types: 2632, ULDs 107, time 6.6, full 18%, generation 1% | b1 +2.1% (p 0.144) | b2000 +0.3% (p 0.575) | grasp +2.6% (p 0.042)
+  20 types: 2484, ULDs 113, time 8.0, full 10%, generation 1% | b1 +5.2% (p 0.002) | b2000 +3.7% (p 0.013) | grasp +3.8% (p 0.031)
+  50 types: 2595, ULDs 112, time 7.8, full 2%, generation 2% | b1 +2.8% (p 0.234) | b2000 -0.3% (p 0.316) | grasp +2.7% (p 0.027)
+ 100 types: 2970, ULDs 106, time 7.7, full 2%, generation 3% | b1 +3.8% (p 0.314) | b2000 +1.2% (p 0.631) | grasp +1.0% (p 0.469)
+ all types: 13212, ULDs 565, time 7.4, full 11%, generation 2% | b1 +3.8% (p 0.000) | b2000 +1.2% (p 0.122) | grasp +3.2% (p 0.000)
+
+== adapted, t = 0.1 s (difference with respect to b500)
+   5 types: 2503, ULDs 124, time 1.4, full 18%, generation 6% | b1 +5.7% (p 0.000) | b2000 +0.7% (p 0.407) | grasp +4.6% (p 0.002)
+  10 types: 2611, ULDs 120, time 1.4, full 14%, generation 6% | b1 +3.1% (p 0.067) | b2000 -1.0% (p 0.232) | grasp +3.1% (p 0.016)
+  20 types: 2483, ULDs 106, time 1.4, full 11%, generation 7% | b1 +3.2% (p 0.028) | b2000 +0.1% (p 0.989) | grasp +2.8% (p 0.025)
+  50 types: 2631, ULDs 106, time 1.5, full 4%, generation 11% | b1 -1.3% (p 0.396) | b2000 -2.5% (p 0.057) | grasp +0.6% (p 0.341)
+ 100 types: 2881, ULDs 114, time 1.7, full 3%, generation 21% | b1 -2.6% (p 0.123) | b2000 +1.6% (p 0.611) | grasp -1.8% (p 0.194)
+ all types: 13109, ULDs 569, time 1.5, full 10%, generation 11% | b1 +1.5% (p 0.008) | b2000 -0.2% (p 0.331) | grasp +1.7% (p 0.001)
+
+== adapted, t = 1 s (difference with respect to b500)
+   5 types: 2475, ULDs 116, time 9.9, full 19%, generation 1% | b1 +5.9% (p 0.000) | b2000 +1.0% (p 0.199) | grasp +5.8% (p 0.000)
+  10 types: 2557, ULDs 117, time 10.5, full 17%, generation 1% | b1 +2.1% (p 0.027) | b2000 +1.0% (p 0.236) | grasp +3.0% (p 0.005)
+  20 types: 2413, ULDs 117, time 12.3, full 8%, generation 1% | b1 +1.6% (p 0.118) | b2000 +1.0% (p 0.777) | grasp +3.5% (p 0.009)
+  50 types: 2585, ULDs 111, time 10.9, full 4%, generation 2% | b1 -1.5% (p 0.284) | b2000 -2.7% (p 0.080) | grasp -1.3% (p 0.509)
+ 100 types: 2849, ULDs 104, time 9.4, full 4%, generation 3% | b1 -0.1% (p 0.986) | b2000 -1.1% (p 0.708) | grasp -3.6% (p 0.026)
+ all types: 12879, ULDs 566, time 10.6, full 10%, generation 1% | b1 +1.5% (p 0.007) | b2000 -0.2% (p 0.985) | grasp +1.3% (p 0.002)
+
+######## no_cogz
+paquay   t = 0.1 s: -1.3%, ULDs above the maximum height 101 (with the constraint 4.0)
+paquay   t =   1 s: -1.0%, ULDs above the maximum height 90 (with the constraint 2.0)
+adapted  t = 0.1 s: -0.9%, ULDs above the maximum height 111 (with the constraint 4.0)
+adapted  t =   1 s: -0.4%, ULDs above the maximum height 102 (with the constraint 1.0)
+one      t = 0.1 s: -0.8%, ULDs above the maximum height 150 (with the constraint 10.4)
+one      t =   1 s: -0.4%, ULDs above the maximum height 141 (with the constraint 10.0)
+
+######## optimal
+
+== 10 boxes: 30 of 30 proven optima
+BSG 0.1 s      gap +5.2%, optimal 23.0, over the lower bounds +5.2%
+R-block 0.1 s  gap +5.6%, optimal 22.0, over the lower bounds +5.6%
+R-box 0.1 s    gap +9.8%, optimal 21.6, over the lower bounds +9.8%
+BSG 1 s        gap +2.3%, optimal 26.0, over the lower bounds +2.3%
+R-block 1 s    gap +2.8%, optimal 25.0, over the lower bounds +2.8%
+R-box 1 s      gap +6.1%, optimal 23.8, over the lower bounds +6.1%
+RGS            gap +17.4%, optimal 16.0, over the lower bounds +17.4%
+
+== 20 boxes: 24 of 30 proven optima
+BSG 0.1 s      gap +19.8%, optimal 12.0, over the lower bounds +25.2%
+R-block 0.1 s  gap +16.7%, optimal 13.4, over the lower bounds +22.0%
+R-box 0.1 s    gap +10.3%, optimal 14.0, over the lower bounds +15.5%
+BSG 1 s        gap +7.8%, optimal 15.0, over the lower bounds +13.1%
+R-block 1 s    gap +7.8%, optimal 16.4, over the lower bounds +14.7%
+R-box 1 s      gap +5.2%, optimal 17.8, over the lower bounds +11.9%
+RGS            gap +17.8%, optimal 11.0, over the lower bounds +24.7%
