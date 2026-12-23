@@ -179,6 +179,9 @@ public:
 	//los bloques se evaluan por su volumen en vez de VCS (cargador simple, ver load_random)
 	static bool volume_eval;
 
+	//bloques sin apoyo en la esquina del espacio: se prueban en la esquina de las caras de apoyo
+	static bool face_anchor;
+
 	//penalizacion de la desviacion del centro de gravedad en get_value
 	static double cog_penalty;
 	//cajas obligatorias (ULDs limitados): must[t] cajas del tipo t valen (1+must_w) veces su

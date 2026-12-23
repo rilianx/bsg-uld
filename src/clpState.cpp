@@ -5,6 +5,7 @@
  *      Author: iaraya
  */
 
+#include <climits>
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -71,6 +72,7 @@ static bool corners_supported(const Block& b, long x, long y, const vector<clpSt
 }
 double clpState::cog_penalty=0.0;
 bool clpState::volume_eval=false;
+bool clpState::face_anchor=true;
 double clpState::must_w=0.0;
 vector<int> clpState::must, clpState::must_init;
 
@@ -279,6 +281,21 @@ bool clpState::locate(const Block& b, const Space& sp, long& x, long& y, long& z
 	if(support && z>0){
 		if(corner_support){
 			bool ok=corners_supported(b, x, y, support_faces);
+			//sin apoyo en la esquina del espacio (p. ej., sobre un bloque desplazado por un
+			//recorte): se prueba en la esquina de las caras de apoyo
+			if(!ok && face_anchor && !b.fragile){
+				long fx=LONG_MAX, fy=LONG_MAX;
+				for(const Face& f : support_faces)
+					if(f.direct && !f.fragile){ fx=min(fx, f.x1); fy=min(fy, f.y1); }
+				if(fx!=LONG_MAX){
+					fx=max(fx, x); fy=max(fy, y);
+					if((fx!=x || fy!=y) && fx+l<=sp.xmax && fy+w<=sp.ymax &&
+							(!cur_uld || cur_uld->inside(fx-cur_ox, z, fx-cur_ox+l, z+h)) &&
+							corners_supported(b, fx, fy, support_faces)){
+						x=fx; y=fy; ok=true;
+					}
+				}
+			}
 			if(supported) *supported=ok;
 			return ok;
 		}

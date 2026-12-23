@@ -687,6 +687,7 @@ int main(int argc, char** argv){
 	args::ValueFlag<double> _must_w(parser, "double", "Limited ULDs: extra weight, in the value of the loadings and in the evaluation of the blocks, of the boxes that fit in no other available ULD and of the prioritized boxes of the restarts (0: no priority). Default: 10", {"must_w"});
 	args::ValueFlag<string> _loader(parser, "string", "Loader of each ULD: bsg, grasp (randomized construction with single boxes evaluated by volume) or rvcs (randomized construction with blocks evaluated with VCS). Default: bsg", {"loader"});
 	args::ValueFlag<double> _grasp_d(parser, "double", "Loaders grasp and rvcs: maximum relative loss of the evaluation of the candidates. Default: 0.3", {"grasp_d"});
+	args::Flag _no_face_anchor(parser, "no_face_anchor", "Ablation: do not try the blocks without support at the corner of the space at the corner of the supporting faces", {"no_face_anchor"});
 	args::ValueFlag<int> _seed(parser, "int", "Seed of the loaders grasp and rvcs. Default: 1", {"seed"});
 	args::ValueFlag<int> _restarts(parser, "int", "Limited ULDs: maximum number of restarts of the construction prioritizing the boxes left unloaded. Default: 3", {"restarts"});
 	args::ValueFlag<int> _reduce_new(parser, "int", "Reduction of the volume: maximum number of new ULDs for the boxes that are not inserted into the other ULDs (1 or 2). Default: 2", {"reduce_new"});
@@ -763,6 +764,7 @@ int main(int argc, char** argv){
 	string loader=_loader? _loader.Get() : "bsg";
 	if(loader!="bsg" && loader!="grasp" && loader!="rvcs"){ cerr << "unknown loader: " << loader << endl; return 1; }
 	random_loader=(loader!="bsg");
+	clpState::face_anchor=!_no_face_anchor;
 	clpState::volume_eval=(loader=="grasp");
 	if(loader=="grasp") P.max_bl=1;
 	if(_grasp_d) grasp_d=_grasp_d.Get();
