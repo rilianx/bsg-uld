@@ -232,6 +232,8 @@ struct Params {
 
 //tiempo (s de CPU) de la generacion de bloques y de la busqueda, y cantidad de cargas con BSG
 static double tm_gen=0, tm_search=0; static long n_bsg=0, n_constr=0;
+//cargas en que la generacion de bloques llego a max_bl, y total de bloques generados
+static long n_full=0, n_blocks=0;
 
 //cargador de un ULD (--loader): bsg o, para medir el aporte de BSG, un constructivo aleatorizado
 //que se repite hasta el tiempo limite: con cajas individuales evaluadas por su volumen (grasp) o
@@ -271,6 +273,7 @@ static Load load_bsg(const ULD& u, const vector<int>& left, const Params& P,
 	clock_t g0=clock();
 	clpState* s0 = new_state(u, left, P.min_fr, P.max_bl);
 	tm_gen+=double(clock()-g0)/CLOCKS_PER_SEC; n_bsg++;
+	n_blocks+=s0->get_n_valid_blocks(); n_full+=(s0->get_n_valid_blocks()>=P.max_bl);
 	if(s0->get_n_valid_blocks()==0){ delete s0; return res; }
 
 	//cajas fijas: se ubican como bloques de una caja antes de la busqueda
@@ -911,7 +914,7 @@ int main(int argc, char** argv){
 	cout << "stats scratch " << st_scratch << " priority " << st_priority << " ruin " << st_ruin
 		<< " useful_scratch " << su_scratch << " useful_priority " << su_priority << " useful_ruin " << su_ruin
 		<< " passes " << st_pass << " tries " << st_try << " elim " << st_elim << " new1 " << st_new1
-		<< " new2 " << st_new2 << " fail " << st_fail << " useful_restarts " << n_restart_useful << " t_insert " << tm_insert << " t_new " << tm_new << " new_loads " << st_newload << " bsg_loads " << n_bsg << " constr " << n_constr << " t_gen " << tm_gen << " t_search " << tm_search << endl;
+		<< " new2 " << st_new2 << " fail " << st_fail << " useful_restarts " << n_restart_useful << " t_insert " << tm_insert << " t_new " << tm_new << " new_loads " << st_newload << " bsg_loads " << n_bsg << " constr " << n_constr << " blocks " << n_blocks << " full " << n_full << " t_gen " << tm_gen << " t_search " << tm_search << endl;
 
 	if(_output){
 		ofstream out(_output.Get().c_str());
