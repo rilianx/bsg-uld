@@ -105,6 +105,13 @@ commit and the machine in `environment.txt`. The time limits are CPU times, so t
 processor; the runs of the paper used two Intel Xeon E5-2620 v4 with 14 runs in parallel. The optima
 do not depend on the processor; `optimal_uld.py` requires `ortools` (we used 9.15).
 
+The MIP formulation of the appendix is checked against the optima with 10 boxes (it accepts the optimal
+combination of ULDs and rejects the next cheaper ones; also requires `ortools`):
+
+    python3 scripts/check_mip.py results/optimal/log_10.txt instances/Final_instances/n10sample*.csv
+
+With optima computed by `run_extra.sh`, the first file is `optimal_10.txt`.
+
 `scripts/tables.py` prints the numbers of Tables 3, 5, 7, 8 and 9 from the results (it only needs the
 Python standard library), `scripts/paper_stats.py` the detailed comparison with Heßler et al. (requires
 scipy), `scripts/summarize.py` a summary of any run (Table 6) and `scripts/collect.py` the data of the time figure.
@@ -115,7 +122,8 @@ seed. The parameters were tuned with irace on the 150 training instances (`tunin
 ## Results of the paper
 
 The complete results (solver output, solution and validation of every run) are archived in Zenodo together with
-this code (the DOI will be added here when the deposit is published). In that archive, after extracting the files of `results/`,
+this code (the DOI will be added here when the deposit is published). The same archive is attached to the release
+[`cor-revision`](https://github.com/rilianx/bsg-uld/releases/tag/cor-revision). In that archive, after extracting the files of `results/`,
 
     for f in results/*.tar.xz; do tar xf $f -C results; done
     python3 scripts/tables.py
@@ -141,7 +149,8 @@ The version of the original submission is tagged `cor-submission`.
   online appendix).
 * `scripts/`:
   * experiments: `run_all.sh` and `run_extra.sh` (see above), based on `run_uld.sh` (one configuration) and
-    `run_loaders.sh`; `optimal_uld.py` (optima and lower bounds with CP-SAT); `make_synthetic.py`;
+    `run_loaders.sh`; `optimal_uld.py` (optima and lower bounds with CP-SAT); `check_mip.py`
+    (check of the MIP formulation); `make_synthetic.py`;
   * validation: `validate_uld.py`;
   * analysis: `tables.py`, `paper_stats.py`, `summarize.py`, `summarize_loaders.py`, `compare_hessler.py` and `collect.py`;
   * others: `parse_hessler_ulds.py` (extracts the tables of Heßler et al.) and `lower_bound_uld.py` (a simple bound
